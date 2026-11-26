@@ -76,7 +76,6 @@ em{font-style:italic}
 .f-tech{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .f-name{font-size:.95rem;margin:.4rem 0 1rem}
 .f-price{font-family:var(--serif);font-size:clamp(2.6rem,4vw,3.4rem);line-height:1}
-.f-price small{font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);vertical-align:.45em;margin-right:.35rem}
 .note{max-width:42rem;margin:0 auto 2.8rem;text-align:center;font-size:.86rem;line-height:1.6;color:var(--muted)}
 
 /* OEUVRES */
