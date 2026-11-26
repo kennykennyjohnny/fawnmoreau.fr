@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fawnmoreau.fr/</loc><lastmod>2026-11-26</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://fawnmoreau.fr/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <image:image><image:loc>https://fawnmoreau.fr/images/oeuvre-planet-pulse.jpg</image:loc><image:title>Planet pulse, Fawn Moreau</image:title></image:image>
+    <image:image><image:loc>https://fawnmoreau.fr/images/oeuvre-dream-veil.jpg</image:loc><image:title>Dream veil, Fawn Moreau</image:title></image:image>
+    <image:image><image:loc>https://fawnmoreau.fr/images/oeuvre-brown-bloom.jpg</image:loc><image:title>Brown bloom, Fawn Moreau</image:title></image:image>
+    <image:image><image:loc>https://fawnmoreau.fr/images/oeuvre-funky-time.jpg</image:loc><image:title>Funky time, Fawn Moreau</image:title></image:image>
+    <image:image><image:loc>https://fawnmoreau.fr/images/oeuvre-sprint-timer.jpg</image:loc><image:title>Sprint timer, Fawn Moreau</image:title></image:image>
+    <image:image><image:loc>https://fawnmoreau.fr/images/oeuvre-eternal-coil.jpg</image:loc><image:title>Eternal coil, Fawn Moreau</image:title></image:image>
+    <image:image><image:loc>https://fawnmoreau.fr/images/oeuvre-spring-time.jpg</image:loc><image:title>Spring time, Fawn Moreau</image:title></image:image>
+  </url>
 </urlset>
