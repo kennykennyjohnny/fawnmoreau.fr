@@ -7,6 +7,8 @@
 :root{
   --paper:#f4f0e9; --paper-2:#ebe5da; --ink:#171513; --ink-2:#2b2723; --muted:#655d54; --line:#d9d1c4;
   --night:#0f1115;
+  /* le taupe des planches de Fawn (son portfolio « Mon univers horloger ») */
+  --taupe:#b09986; --taupe-d:#86705d;
   --serif:"Instrument Serif",Georgia,serif; --sans:"Geist",system-ui,-apple-system,sans-serif;
   --pad:clamp(1.25rem,5vw,4.5rem);
 }
@@ -60,20 +62,22 @@ em{font-style:italic}
 .intro p:not(.kicker){color:var(--ink-2);margin-bottom:.8rem}
 
 /* ETAPES */
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.2vw,2rem)}
-.steps figure{aspect-ratio:3/4;overflow:hidden;margin-bottom:1.3rem;background:var(--paper-2)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,3rem)}
+.steps figure{aspect-ratio:4/5;overflow:hidden;margin-bottom:1.3rem;background:var(--paper-2)}
 .steps img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .n{font-size:.72rem;letter-spacing:.2em;color:var(--muted)}
 .steps h3{font-size:1.75rem;margin:.35rem 0 .6rem}
 .steps p{font-size:.93rem;color:var(--ink-2)}
 
 /* FORMATS */
-.formats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:clamp(3.5rem,7vw,6rem) 0 3rem}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:clamp(3.5rem,7vw,6rem) 0 1.6rem}
 .format{padding:2rem 1.5rem 2.2rem;text-align:center}
 .format + .format{border-left:1px solid var(--line)}
 .f-tech{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .f-name{font-size:.95rem;margin:.4rem 0 1rem}
 .f-price{font-family:var(--serif);font-size:clamp(2.6rem,4vw,3.4rem);line-height:1}
+.f-price small{font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);vertical-align:.45em;margin-right:.35rem}
+.note{max-width:42rem;margin:0 auto 2.8rem;text-align:center;font-size:.86rem;line-height:1.6;color:var(--muted)}
 
 /* OEUVRES */
 .dark{background:var(--night);color:#ece7df}
@@ -104,10 +108,53 @@ figcaption{font-size:.84rem;letter-spacing:.04em;color:var(--muted);padding-top:
 
 /* A PROPOS */
 .about{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,6rem);align-items:center;max-width:1150px;margin:0 auto}
+.about-pics{position:relative;isolation:isolate;padding:0 16% 14% 0}
+.about-pics::before{content:"";position:absolute;z-index:-1;left:-7%;top:12%;width:42%;height:66%;background:var(--taupe)}
 .about-img{aspect-ratio:4/5;overflow:hidden}
+.about-img2{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:3/4;overflow:hidden;border:7px solid var(--paper)}
+.about-img2 img{width:100%;height:100%;object-fit:cover}
+.inline{border-bottom:1px solid currentColor}
 .about-img img{width:100%;height:100%;object-fit:cover}
 .about-txt p:not(.kicker){color:var(--ink-2);margin-bottom:1rem;max-width:32rem}
-.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.4vw,1.25rem);max-width:1150px;margin:clamp(4rem,8vw,7rem) auto 0}
+
+/* COLLECTION : une salle d'exposition, une œuvre après l'autre */
+#oeuvres{overflow-x:clip}
+.coll-head{display:grid;grid-template-columns:minmax(0,34rem) minmax(0,21rem);justify-content:space-between;align-items:end;gap:3rem;margin:0 0 clamp(4.5rem,9vw,8rem)}
+.coll-head .intro{margin-bottom:0}
+.piece-index ol{list-style:none;border-top:1px solid var(--ink)}
+.piece-index li{border-bottom:1px solid var(--line)}
+.piece-index a{display:flex;align-items:baseline;gap:1rem;padding:.5rem 0;font-family:var(--serif);font-size:1.45rem;line-height:1.25;transition:padding .35s cubic-bezier(.2,.7,.2,1),color .35s}
+.piece-index a span{font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;color:var(--muted);width:1.7rem;flex:none}
+@media (hover:hover){.piece-index a:hover{padding-left:.6rem;color:var(--taupe-d)}}
+.pieces{display:flex;flex-direction:column;gap:clamp(6rem,11vw,9rem);max-width:1180px;margin:0 auto}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,7vw,7rem);align-items:center;scroll-margin-top:5.5rem}
+.piece-img{position:relative;isolation:isolate;justify-self:center;width:min(100%,34rem,calc((100svh - 9rem) * .74))}
+.piece-img::before{content:"";position:absolute;z-index:-1;top:10%;bottom:-6%;right:-13%;width:56%;background:var(--taupe)}
+.piece-img img{width:100%;height:auto}
+.piece:nth-child(even) .piece-img{order:2}
+.piece:nth-child(even) .piece-img::before{right:auto;left:-13%}
+.piece-txt{max-width:28rem}
+.piece-n{font-family:var(--serif);font-size:1.05rem;color:var(--muted);margin-bottom:1.4rem}
+.piece-n span{font-size:3.4rem;font-style:italic;line-height:1;color:var(--taupe-d);margin-right:.2rem}
+.piece .kicker{margin-bottom:.6rem}
+.piece-txt h3{font-size:clamp(2.8rem,5vw,4.6rem);margin-bottom:1.4rem}
+.piece-desc{color:var(--ink-2);margin-bottom:1.9rem}
+.piece .txt-link{font-size:.74rem}
+
+/* COLLABORATIONS */
+.collab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:clamp(2.5rem,7vw,7rem);align-items:center;max-width:1150px;margin:0 auto}
+.collab .intro{margin-bottom:0;max-width:36rem}
+.offers{list-style:none;margin:2.4rem 0 2.6rem;border-top:1px solid rgba(255,255,255,.25)}
+.offers li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.3rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.o-n{font-family:var(--serif);font-style:italic;font-size:2rem;line-height:1;color:var(--taupe)}
+.offers h3{font-size:1.65rem;margin-bottom:.4rem;color:#f4efe7}
+.intro .offers p{font-size:.93rem;color:#c9c2b7;margin:0}
+.collab .actions{margin-top:0}
+.collab-img{position:relative;isolation:isolate;aspect-ratio:3/4}
+.collab-img::before{content:"";position:absolute;z-index:-1;left:-10%;bottom:-6%;width:62%;height:78%;background:var(--taupe)}
+.collab-img img{width:100%;height:100%;object-fit:cover}
+.moments-k{max-width:1150px;margin:clamp(4.5rem,9vw,7rem) auto 1.3rem}
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.4vw,1.25rem);max-width:1150px;margin:0 auto}
 .moments img{width:100%;aspect-ratio:4/3;object-fit:cover}
 
 /* CONTACT */
@@ -211,9 +258,30 @@ body.lb-open{overflow:hidden}
   .hero .txt-link{font-size:.72rem}
   @media (max-height:720px){.hero-img img{object-position:50% 40%}}
   @media (min-width:600px){.hero-img img{object-position:50% 27%}}
-  .steps{grid-template-columns:repeat(2,1fr);row-gap:2.6rem}
-  .steps h3{font-size:1.45rem}
-  .steps p{font-size:.88rem}
+  .steps{grid-template-columns:1fr;row-gap:1.8rem}
+  .steps li{display:grid;grid-template-columns:7.4rem 1fr;column-gap:1.2rem;align-content:start}
+  .steps figure{grid-row:1 / span 3;margin:0;aspect-ratio:3/4}
+  .steps li > :not(figure){grid-column:2}
+  .steps h3{font-size:1.5rem}
+  .steps p{font-size:.9rem}
+  .note{text-align:left;margin-left:0}
+  .center{text-align:left}
+  .coll-head{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .piece-index{margin:0 calc(-1 * var(--pad))}
+  .piece-index ol{display:flex;gap:.5rem;overflow-x:auto;border:0;padding:0 var(--pad) .3rem;scrollbar-width:none}
+  .piece-index ol::-webkit-scrollbar{display:none}
+  .piece-index li{border:0;flex:none}
+  .piece-index a{border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:1.1rem;white-space:nowrap;gap:.5rem}
+  .piece-index a span{width:auto}
+  .pieces{gap:5.5rem}
+  .piece{grid-template-columns:1fr;gap:2.4rem;scroll-margin-top:4.5rem}
+  .piece-img,.piece:nth-child(even) .piece-img{order:0;justify-self:start;width:min(82%,26rem)}
+  .piece:nth-child(even) .piece-img{justify-self:end}
+  .piece-n span{font-size:2.6rem}
+  .piece-txt h3{font-size:clamp(2.5rem,11vw,3.2rem);margin-bottom:1.1rem}
+  .collab{grid-template-columns:1fr}
+  .collab-img{width:78%;justify-self:end;aspect-ratio:4/5}
+  .about-pics{max-width:30rem}
   .formats{grid-template-columns:1fr}
   .format + .format{border-left:0;border-top:1px solid var(--line)}
   .format{display:flex;align-items:baseline;justify-content:space-between;text-align:left;padding:1.3rem 0;gap:1rem}
@@ -232,6 +300,7 @@ body.lb-open{overflow:hidden}
   .moments{grid-template-columns:1fr 1fr}
   .moments figure:last-child{grid-column:1/-1}
 }
+@media (min-width:901px) and (max-width:1180px){.menu{gap:1.4rem}.top{gap:1.6rem}}
 @media (max-width:560px){
   .formats .f-tech{width:5.5rem}
 }
@@ -300,6 +369,16 @@ body.lb-open{overflow:hidden}
 .motion .rv-wipe figcaption{opacity:0;transition:opacity .8s ease;transition-delay:calc(var(--d,0s) + .7s)}
 .motion .rv-wipe.in img{clip-path:inset(0 0 0 0)}
 .motion .rv-wipe.in figcaption{opacity:1}
+
+/* Collection : la toile se dévoile de bas en haut, le bloc taupe se pose derrière, puis le texte */
+.motion .rv-piece .piece-img img{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.75,0,.2,1),transform 1.2s ease,opacity .5s ease}
+.motion .rv-piece .piece-img::before{transform:scaleY(0);transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.7,0,.2,1) .3s}
+.motion .rv-piece .piece-txt>*{opacity:0;transform:translateY(14px);transition:opacity .9s ease .35s,transform .9s cubic-bezier(.2,.7,.2,1) .35s}
+.motion .rv-piece.in .piece-img img{clip-path:inset(0 0 0 0)}
+.motion .rv-piece.in .piece-img::before{transform:none}
+.motion .rv-piece.in .piece-txt>*{opacity:1;transform:none}
+.motion .arrive.rv-piece .piece-img img,.motion .arrive.rv-piece .piece-img::before{transition-duration:.6s;transition-delay:0s}
+.motion .arrive.rv-piece .piece-txt>*{transition-duration:.5s;transition-delay:.1s}
 
 /* Portrait de Fawn : un rideau qui se lève */
 .motion .rv-curtain img{clip-path:inset(100% 0 0 0);transform:scale(1.1);transition:clip-path 1.3s cubic-bezier(.75,0,.2,1),transform 1.8s cubic-bezier(.2,.7,.2,1)}

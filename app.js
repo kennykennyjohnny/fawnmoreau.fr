@@ -1,18 +1,16 @@
 /*
-  Pour ajouter une œuvre : déposer l'image (1000 px de large, en .jpg) dans images/,
+  Pour ajouter une œuvre : déposer l'image (en .jpg) dans images/,
   lancer « python3 outils/images.py », puis ajouter une ligne ci-dessous.  [nom-du-fichier, "Légende"]
+  Les œuvres de la Collection (titres, textes) sont écrites directement dans index.html :
+  chaque <article class="piece"> y est lu ici pour la visionneuse.
 */
 const OEUVRES = [
   ["oeuvre-reverso-ocean", "Reverso, l'océan"],
-  ["oeuvre-planete", "La Terre"],
-  ["oeuvre-disco", "Disco"],
-  ["oeuvre-squelette-or", "Squelette d'or"],
-  ["oeuvre-eclat", "Cristaux"],
   ["oeuvre-orange", "Ciel d'or"],
-  ["oeuvre-serpent", "Nuit"],
+  ["oeuvre-squelette-or", "Squelette d'or"],
   ["oeuvre-nuage-rose", "Nuage rose"],
+  ["oeuvre-eclat", "Cristaux"],
   ["oeuvre-nautilus-rose", "Or rose"],
-  ["portrait-oeuvre", "Petit format"],
   ["process-fleurs", "En cours, fleurs de cerisier"],
   ["portrait-automne", "Automne"],
 ];
@@ -47,12 +45,16 @@ if (navEntry && navEntry.type === "reload") {
 }
 const $ = (id) => document.getElementById(id);
 const webp = (file) => [400, 640, 1000].map((w) => `images/w/${file}-${w}.webp ${w}w`).join(", ");
+// la Collection : lue dans la page ; ces images ont une version haute définition (-hd)
+const PIECES = [...document.querySelectorAll(".piece")].map((p) => [p.dataset.file, `${p.dataset.title} · acrylique, A2`, true]);
 const COLLECTIONS = {
+  pieces: { name: "Collection", items: PIECES, fixed: true },
   gallery: { name: "Œuvres", items: OEUVRES, sizes: "(max-width:900px) 46vw, 23vw" },
   seasons: { name: "Les Quatre Saisons", items: SAISONS, sizes: "(max-width:900px) 46vw, 23vw" },
   strip: { name: "Carnet", items: CARNET, sizes: "(max-width:900px) 68vw, 20vw" },
 };
 for (const [id, c] of Object.entries(COLLECTIONS)) {
+  if (c.fixed) continue;
   $(id).innerHTML = c.items.map(([file, cap], i) => `<div role="listitem"><figure>
     <button type="button" class="tile" data-c="${id}" data-i="${i}" aria-label="Agrandir : ${cap}">
       <picture><source type="image/webp" srcset="${webp(file)}" sizes="${c.sizes}"><img src="images/m/${file}.jpg" alt="" loading="lazy" decoding="async"></picture>
@@ -65,18 +67,18 @@ $("year").textContent = new Date().getFullYear();
    un glissement vers le bas ou un tap à côté de l'image */
 const lb = $("lightbox"), img = $("lbImg");
 let col = COLLECTIONS.gallery, cur = 0, lastFocus = null, isOpen = false;
-const big = (file) => `images/w/${file}-1000.webp`;
+const big = ([file, , hd]) => `images/w/${file}-${hd && devicePixelRatio > 1.4 ? "hd" : "1000"}.webp`;
 const show = (i) => {
   const list = col.items;
   cur = (i + list.length) % list.length;
   const idx = cur, [file, cap] = list[idx], full = new Image();
   img.src = `images/w/${file}-640.webp`;
   full.onload = () => { if (cur === idx && isOpen) img.src = full.src; };
-  full.src = big(file);
+  full.src = big(list[idx]);
   img.alt = `${cap}, ${col === COLLECTIONS.strip ? "aquarelle" : "peinture"} de Fawn Moreau`;
   $("lbCap").textContent = cap;
   $("lbCount").textContent = `${col.name} · ${cur + 1} / ${list.length}`;
-  [cur - 1, cur + 1].forEach((k) => { new Image().src = big(list[(k + list.length) % list.length][0]); });
+  [cur - 1, cur + 1].forEach((k) => { new Image().src = big(list[(k + list.length) % list.length]); });
 };
 const open = (i, trigger) => {
   lastFocus = trigger || document.activeElement;
@@ -190,7 +192,8 @@ document.body.appendChild(veil);
 addEventListener("load", () => ["lavis-clair", "lavis-nuit", "goutte"].forEach((n) => { new Image().src = `images/${n}.webp`; }), { once: true });
 let busy = false;
 
-const topOf = (el) => Math.min(Math.round(el.getBoundingClientRect().top + scrollY), document.documentElement.scrollHeight - innerHeight);
+// une œuvre de la Collection s'arrête un peu sous l'en-tête (scroll-margin-top dans style.css)
+const topOf = (el) => Math.min(Math.round(el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)), document.documentElement.scrollHeight - innerHeight);
 const isDark = (el) => {
   const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
   return !!m && !(m[3] !== undefined && +m[3] === 0) && +m[0] + +m[1] + +m[2] < 200;

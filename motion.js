@@ -2,8 +2,9 @@
   Mouvement du site. Quatre règles :
   1. Une seule vraie entrée en scène : l'accueil.
   2. Une section apparaît d'un seul geste (titre et texte ensemble), jamais élément par élément.
-  3. Les photos ne bougent presque pas. Trois moments seulement ont leur propre mouvement,
-     choisi pour ce qu'il raconte : les Saisons (le temps qui passe, de gauche à droite),
+  3. Les photos ne bougent presque pas. Quatre moments seulement ont leur propre mouvement,
+     choisi pour ce qu'il raconte : les œuvres de la Collection (la toile se dévoile, le bloc
+     taupe de ses planches se pose derrière), les Saisons (le temps qui passe, de gauche à droite),
      le portrait de Fawn (un rideau) et la photo de l'atelier en bas (elle se pose lentement).
   4. Rien ne bouge si l'appareil demande moins d'animations.
 */
@@ -33,7 +34,7 @@
   }
 
   /* Bandeau de mots (le défilement lui-même est en CSS) */
-  const words = ["Acrylique", "Aquarelle", "Sur mesure", "Pièces uniques", "Univers horlogers", "Paris"];
+  const words = ["Acrylique", "Aquarelle", "Sur mesure", "Pièces uniques", "Le temps devient art", "Collaborations", "Paris"];
   const run = words.map((w, i) => `<span class="${i % 2 ? "it" : ""}">${w}</span><b class="dial"></b>`).join("");
   $("track").innerHTML = run + run + run + run;
 
@@ -49,7 +50,9 @@
   /* Ce qui se révèle, et comment */
   const plan = [
     [".intro, .about-txt, .contact-txt", "text"],   // un bloc de texte entier
-    [".steps li", "rise"],                           // les 4 étapes, en séquence
+    [".piece", "piece"],                             // chaque œuvre de la Collection
+    [".steps li", "rise"],                           // les 3 étapes, en séquence
+    [".offers li", "rise"],                          // les 3 propositions de collaboration
     [".formats", "draw"],                            // le trait se trace, les prix apparaissent
     [".seasons figure", "wipe"],                     // le temps passe, de gauche à droite
     [".about-img", "curtain"],                       // le portrait
@@ -69,6 +72,7 @@
     el.style.setProperty("--d", `${(i % (desk.matches ? 4 : 2)) * step}s`);
   });
   byColumn(".steps li", 0.09);
+  document.querySelectorAll(".offers li").forEach((el, i) => el.style.setProperty("--d", `${i * 0.09}s`));
   byColumn(".seasons figure", 0.16);
 
   /* Les vignettes chargées tard apparaissent en douceur au lieu de surgir d'un coup */
