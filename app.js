@@ -1,11 +1,14 @@
 /*
-  Pour ajouter une œuvre : déposer l'image (en .jpg) dans images/,
-  lancer « python3 outils/images.py », puis ajouter une ligne ci-dessous.  [nom-du-fichier, "Légende"]
-  Les œuvres de la Collection (titres, textes) sont écrites directement dans index.html :
-  chaque <article class="piece"> y est lu ici pour la visionneuse.
+  Le site a deux pages : l'accueil (index.html) et la galerie (oeuvres.html). Ce fichier sert aux deux.
+  Listes de la galerie : déposer l'image (en .jpg) dans images/, lancer « python3 outils/images.py »,
+  puis ajouter une ligne ci-dessous.  [nom-du-fichier, "Légende"]
+  Les légendes décrivent la peinture sans nommer les marques : les montres de maisons existantes
+  sont montrées, pas mises en avant.
+  Les créations (titres, textes) sont écrites dans les pages : chaque bouton .tile[data-file]
+  y est lu ici pour la visionneuse.
 */
 const OEUVRES = [
-  ["oeuvre-reverso-ocean", "Reverso, l'océan"],
+  ["oeuvre-reverso-ocean", "L'océan"],
   ["oeuvre-orange", "Ciel d'or"],
   ["oeuvre-squelette-or", "Squelette d'or"],
   ["oeuvre-nuage-rose", "Nuage rose"],
@@ -23,11 +26,11 @@ const SAISONS = [
 ];
 
 const CARNET = [
-  ["carnet-van-cleef", "Van Cleef & Arpels"],
-  ["carnet-fp-journe", "F.P. Journe"],
-  ["carnet-hermes", "Hermès"],
-  ["carnet-voutilainen", "Voutilainen"],
-  ["carnet-vacheron", "Vacheron Constantin"],
+  ["carnet-van-cleef", "Cadran fleuri"],
+  ["carnet-fp-journe", "Cadran cuivré"],
+  ["carnet-hermes", "Phase de lune bleue"],
+  ["carnet-voutilainen", "Lunette sertie"],
+  ["carnet-vacheron", "Boîtier coussin"],
   ["carnet-commande-bleue", "Commande, aquarelle"],
 ];
 
@@ -45,16 +48,22 @@ if (navEntry && navEntry.type === "reload") {
 }
 const $ = (id) => document.getElementById(id);
 const webp = (file) => [400, 640, 1000].map((w) => `images/w/${file}-${w}.webp ${w}w`).join(", ");
-// la Collection : lue dans la page ; ces images ont une version haute définition (-hd)
-const PIECES = [...document.querySelectorAll(".piece")].map((p) => [p.dataset.file, `${p.dataset.title} · acrylique, A2`, true]);
+// les créations, lues dans la page ; elles ont une version haute définition (-hd)
+const FROM_PAGE = {};
+document.querySelectorAll(".tile[data-file]").forEach((t) => {
+  const list = (FROM_PAGE[t.dataset.c] = FROM_PAGE[t.dataset.c] || []);
+  t.dataset.i = list.length;
+  list.push([t.dataset.file, t.dataset.cap, !!t.dataset.hd]);
+});
 const COLLECTIONS = {
-  pieces: { name: "Collection", items: PIECES, fixed: true },
+  creations: { name: "Créations", items: FROM_PAGE.creations || [], fixed: true },
+  pieces: { name: "Collection", items: FROM_PAGE.pieces || [], fixed: true },
   gallery: { name: "Œuvres", items: OEUVRES, sizes: "(max-width:900px) 46vw, 23vw" },
   seasons: { name: "Les Quatre Saisons", items: SAISONS, sizes: "(max-width:900px) 46vw, 23vw" },
   strip: { name: "Carnet", items: CARNET, sizes: "(max-width:900px) 68vw, 20vw" },
 };
 for (const [id, c] of Object.entries(COLLECTIONS)) {
-  if (c.fixed) continue;
+  if (c.fixed || !$(id)) continue;
   $(id).innerHTML = c.items.map(([file, cap], i) => `<div role="listitem"><figure>
     <button type="button" class="tile" data-c="${id}" data-i="${i}" aria-label="Agrandir : ${cap}">
       <picture><source type="image/webp" srcset="${webp(file)}" sizes="${c.sizes}"><img src="images/m/${file}.jpg" alt="" loading="lazy" decoding="async"></picture>
@@ -172,7 +181,9 @@ menu.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a &
 matchMedia("(min-width: 901px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("nav-open")) { setMenu(false); burger.focus(); } });
 const header = $("top");
-const onScroll = () => header.classList.toggle("solid", scrollY > innerHeight * 0.6);
+// sans photo d'accueil (page Galerie), l'en-tête reste plein
+const hasHero = !!document.querySelector(".hero");
+const onScroll = () => header.classList.toggle("solid", !hasHero || scrollY > innerHeight * 0.6);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
 
@@ -195,6 +206,7 @@ let busy = false;
 // une œuvre de la Collection s'arrête un peu sous l'en-tête (scroll-margin-top dans style.css)
 const topOf = (el) => Math.min(Math.round(el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)), document.documentElement.scrollHeight - innerHeight);
 const isDark = (el) => {
+  if (!el) return false;
   const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
   return !!m && !(m[3] !== undefined && +m[3] === 0) && +m[0] + +m[1] + +m[2] < 200;
 };

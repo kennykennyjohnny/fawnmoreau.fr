@@ -36,13 +36,13 @@
   /* Bandeau de mots (le défilement lui-même est en CSS) */
   const words = ["Acrylique", "Aquarelle", "Sur mesure", "Pièces uniques", "Le temps devient art", "Collaborations", "Paris"];
   const run = words.map((w, i) => `<span class="${i % 2 ? "it" : ""}">${w}</span><b class="dial"></b>`).join("");
-  $("track").innerHTML = run + run + run + run;
+  if ($("track")) $("track").innerHTML = run + run + run + run;
 
   if (reduce || !("IntersectionObserver" in window)) return;
   root.classList.add("motion");
 
   /* Titres : découpe en lignes pour qu'elles montent l'une après l'autre */
-  document.querySelectorAll(".hero h1, .intro h2, .about h2, .contact h2").forEach((t) => {
+  document.querySelectorAll(".hero h1, .intro h1, .intro h2, .about h2, .contact h2").forEach((t) => {
     t.innerHTML = t.innerHTML.split(/<br\s*\/?>/i)
       .map((l, i) => `<span class="line" style="--i:${i}"><span>${l.trim()}</span></span>`).join("");
   });
@@ -51,8 +51,10 @@
   const plan = [
     [".intro, .about-txt, .contact-txt", "text"],   // un bloc de texte entier
     [".piece", "piece"],                             // chaque œuvre de la Collection
-    [".steps li", "rise"],                           // les 3 étapes, en séquence
+    [".steps li", "rise"],                           // les 3 étapes du sur-mesure
     [".offers li", "rise"],                          // les 3 propositions de collaboration
+    [".mosaic figure", "rise"],                      // les créations, à l'accueil
+    [".ref", "rise"],                                // Montblanc, Panerai
     [".formats", "draw"],                            // le trait se trace, les prix apparaissent
     [".seasons figure", "wipe"],                     // le temps passe, de gauche à droite
     [".about-img", "curtain"],                       // le portrait
@@ -71,7 +73,8 @@
   const byColumn = (sel, step) => document.querySelectorAll(sel).forEach((el, i) => {
     el.style.setProperty("--d", `${(i % (desk.matches ? 4 : 2)) * step}s`);
   });
-  byColumn(".steps li", 0.09);
+  document.querySelectorAll(".mosaic figure").forEach((el, i) => el.style.setProperty("--d", `${Math.min(i, 6) * 0.06}s`));
+  document.querySelectorAll(".ref").forEach((el, i) => el.style.setProperty("--d", `${i * 0.12}s`));
   document.querySelectorAll(".offers li").forEach((el, i) => el.style.setProperty("--d", `${i * 0.09}s`));
   byColumn(".seasons figure", 0.16);
 
@@ -100,7 +103,7 @@
     if (!document.body.classList.contains("nav-open") && y !== lastY) header.classList.toggle("hide", y > lastY && y > innerHeight);
     lastY = y;
     if (heroImg && y < innerHeight * 1.2) heroImg.style.transform = `translate3d(0, ${y * (desk.matches ? 0.1 : 0.18)}px, 0)`;
-    if (desk.matches) {
+    if (desk.matches && gal) {
       // dans la galerie, une colonne sur deux glisse un peu moins vite : un relief discret
       const r = gal.getBoundingClientRect();
       if (r.bottom > 0 && r.top < innerHeight) {
